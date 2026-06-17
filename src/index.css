@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 25 100% 62%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 215 12% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 18%;
+    --muted-foreground: 215 12% 60%;
+
+    --accent: 20 100% 39%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 22%;
+    --input: 222 30% 22%;
+    --ring: 25 100% 62%;
+
+    --radius: 0.75rem;
+
+    /* Dimenso brand tokens */
+    --dimenso-navy: 222 47% 11%;
+    --dimenso-slate: 215 12% 60%;
+    --dimenso-orange: 25 100% 62%;
+    --dimenso-orange-deep: 20 100% 39%;
+    --dimenso-navy-light: 222 30% 18%;
+
+    /* Onboarding-deck extension: a cool accent for the WET LAB world
+       (Dry Lab = brand orange, Wet Lab = cyan). Brand-complementary. */
+    --dimenso-cyan: 174 72% 47%;
+    --dimenso-cyan-deep: 184 80% 32%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(222 30% 18%) 50%, hsl(222 47% 14%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(25 100% 62%) 0%, hsl(20 100% 39%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(222 47% 11%) 0%, hsl(222 30% 15%) 100%);
+
+    --font-display: 'Ethnocentric', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 25 100% 62%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 30% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 22%;
+    --sidebar-ring: 25 100% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* offset for the sticky nav when jumping to anchors */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Slide scaling */
+.slide-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide-wrapper {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: 50%;
+  top: 50%;
+  margin-left: -960px;
+  margin-top: -540px;
+  transform-origin: center center;
+}
+
+/* Slide content typography overrides */
+.slide-content .font-display {
+  font-family: var(--font-display);
+}
+
+.slide-content .font-body {
+  font-family: var(--font-body);
+}
+
+/* Image overlay */
+.img-overlay {
+  position: relative;
+}
+
+.img-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsl(222 47% 11% / 0.85) 0%, hsl(222 47% 11% / 0.4) 100%);
+}
+
+.img-overlay-strong::after {
+  background: linear-gradient(135deg, hsl(222 47% 11% / 0.92) 0%, hsl(222 47% 11% / 0.7) 100%);
+}
+
+/* Fullscreen presentation */
+.presentation-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: hsl(222 47% 11%);
+}
+
+/* Subtle glow effects */
+.glow-orange {
+  text-shadow: 0 0 40px hsl(25 100% 62% / 0.3);
+}
+
+.border-glow {
+  box-shadow: 0 0 30px hsl(25 100% 62% / 0.15), inset 0 1px 0 hsl(210 40% 98% / 0.05);
+}
+
+/* Diagram flow arrow */
+.flow-arrow {
+  position: relative;
+}
+
+.flow-arrow::after {
+  content: '→';
+  font-size: 48px;
+  color: hsl(25 100% 62%);
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+}
